@@ -1,5 +1,4 @@
-﻿using Quiz.Domain.Classes;
-using QuizApp.Domain.Entities;
+﻿using QuizApp.Domain.Entities;
 using QuizApp.Domain.Enums;
 using QuizApp.Domain.Interfaces;
 using System;

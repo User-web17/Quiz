@@ -1,6 +1,7 @@
 ﻿using QuizApp.Domain.Entities;
 using QuizApp.Domain.Enums;
 using QuizApp.Domain.Interfaces;
+using QuizApp;
 using System;
 using System.Collections.Generic;
 using System.Text;

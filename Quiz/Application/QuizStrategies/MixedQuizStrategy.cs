@@ -3,6 +3,7 @@ using QuizApp.Domain.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using QuizApp;
 
 namespace QuizApp.Application.QuizStrategies
 {

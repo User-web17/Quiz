@@ -8,6 +8,7 @@ namespace QuizApp.Domain.Entities
     public class MultipleAnswerQuestion : Question
     {
         private readonly HashSet<int> _correctIndexes;
+        public IReadOnlyCollection<int> CorrectIndexes => _correctIndexes;
 
         public MultipleAnswerQuestion(
             string title,

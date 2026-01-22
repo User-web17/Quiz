@@ -9,6 +9,7 @@ namespace QuizApp.Domain.Entities
     public class SingleAnswerQuestion : Question
     {
         private int _correctIndex;
+        public int CorrectIndex => _correctIndex;
 
         public SingleAnswerQuestion(
             string title,
