@@ -57,6 +57,7 @@ namespace QuizApp.Infrastructure.SQLite
                 Category INTEGER NOT NULL,
                 Score INTEGER NOT NULL,
                 CompletionTimeSeconds INTEGER NOT NULL,
+                CreatedAt TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (UserLogin) REFERENCES Users(Login)
             );
             """;

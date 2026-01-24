@@ -20,6 +20,8 @@ namespace QuizApp.Domain.Entities
             _correctIndexes = new HashSet<int>(correctIndexes);
         }
 
+        // Hash set stores unique elements, and is unordered 
+
         public override bool IsCorrect(List<int> selectedAnswers)
         {
             if (selectedAnswers == null)

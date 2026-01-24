@@ -7,6 +7,7 @@ namespace QuizApp.UI
 {
     public class Program
     {
+        Random random = new Random();
         static void Main(string[] args)
         {
             var db = new SQLiteDBContext("quiz.db");
@@ -20,9 +21,9 @@ namespace QuizApp.UI
 
             var user = new AuthMenu(authService).Show();
 
-            if (user.IsAdmin)
+            if (!user.IsAdmin)
             {
-                new AdminMenu(quizRepo).Show();
+                new AdminMenu(quizRepo, resultRepo).Show();
                 return;
             }
 

@@ -12,6 +12,7 @@ namespace QuizApp.Domain.Entities
         public DateTime BirthDate { get; private set; }
         public Role Role { get; private set; }
 
+        // if User Role is Admin
         public bool IsAdmin => Role == Role.Admin;
 
         public User(string login, string passwordHash, DateTime birthDate, Role role)

@@ -7,6 +7,7 @@ using System.Text;
 
 namespace QuizApp.Infrastructure.SQLite.Repositories
 {
+    // C# and SQLite from Tools -> NuGet -> Microsoft.Data.SQLite
     public class SQLiteQuizRepository : IQuizRepository
     {
         private readonly SQLiteDBContext _context;
@@ -54,6 +55,7 @@ namespace QuizApp.Infrastructure.SQLite.Repositories
             {
                 SingleAnswerQuestion s => new() { s.CorrectIndex },
                 MultipleAnswerQuestion m => m.CorrectIndexes.ToList(),
+                // Anything that didn’t match the cases above, is creating an empty new list
                 _ => new()
             };
 

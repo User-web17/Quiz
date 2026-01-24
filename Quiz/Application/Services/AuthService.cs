@@ -17,6 +17,8 @@ namespace QuizApp.Application.Services
             _userRepository = userRepository;
         }
 
+        // ?? - if left = null use right
+
         public User Login(string login, string password)
         {
             var user = _userRepository.GetUserByLogin(login)
@@ -59,6 +61,7 @@ namespace QuizApp.Application.Services
             _userRepository.UpdateUser(user);
         }
 
+        // Hashing password with System.Security.Cryptography.SHA256
         private string HashPassword(string password)
         {
             using var sha256 = SHA256.Create();

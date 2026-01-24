@@ -21,13 +21,20 @@ namespace QuizApp.Infrastructure.SQLite.Repositories
             using var con = _context.CreateConnection();
             using var cmd = con.CreateCommand();
 
-            cmd.Parameters.AddWithValue("@time",
-                (int)result.CompletionTime.TotalSeconds);
+            cmd.CommandText =
+                """
+                INSERT INTO QuizResults
+                (UserLogin, Category, Score, CompletionTimeSeconds, CreatedAt)
+                VALUES (@login, @cat, @score, @time, CURRENT_TIMESTAMP)
+                """;
 
             cmd.Parameters.AddWithValue("@login", result.UserLogin);
             cmd.Parameters.AddWithValue("@cat", (int)result.QuizCategory);
             cmd.Parameters.AddWithValue("@score", result.FinalMark);
-            cmd.Parameters.AddWithValue("@time", result.CompletionTime);
+            cmd.Parameters.AddWithValue(
+                "@time",
+                (int)result.CompletionTime.TotalSeconds
+            );
 
             cmd.ExecuteNonQuery();
         }

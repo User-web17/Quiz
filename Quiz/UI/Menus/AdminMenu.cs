@@ -7,11 +7,17 @@ namespace QuizApp.UI.Menus
 {
     public class AdminMenu
     {
-        private readonly IQuizRepository _quizRepository;
+        Random random = new Random();
 
-        public AdminMenu(IQuizRepository quizRepository)
+        private readonly IQuizRepository _quizRepository;
+        private readonly IQuizResultRepository _resultRepository;
+
+        public AdminMenu(
+            IQuizRepository quizRepository,
+            IQuizResultRepository resultRepository)
         {
             _quizRepository = quizRepository;
+            _resultRepository = resultRepository;
         }
 
         public void Show()
@@ -23,8 +29,10 @@ namespace QuizApp.UI.Menus
                 Console.WriteLine("2. Edit question");
                 Console.WriteLine("3. Delete question");
                 Console.WriteLine("4. List questions");
+                Console.WriteLine("5. Generate questions");
+                Console.WriteLine("6. View Top-20 results by category");
                 Console.WriteLine("0. Exit");
-
+                
                 Console.Write("Choice: ");
                 var choice = Console.ReadLine();
 
@@ -36,6 +44,8 @@ namespace QuizApp.UI.Menus
                         case "2": EditQuestion(); break;
                         case "3": DeleteQuestion(); break;
                         case "4": ListQuestions(); break;
+                        case "5": GenerateQuestions(); break;
+                        case "6": ShowTopResults(); break;
                         case "0": return;
                     }
                 }
@@ -73,7 +83,7 @@ namespace QuizApp.UI.Menus
                     ReadSingleCorrectIndex());
 
             _quizRepository.CreateQuestion(question);
-            Console.WriteLine("Question created ✔");
+            Console.WriteLine("Question created");
         }
 
         private void EditQuestion()
@@ -98,7 +108,7 @@ namespace QuizApp.UI.Menus
                 question.ChangeAnswers(ReadAnswers());
 
             _quizRepository.UpdateQuestion(question);
-            Console.WriteLine("Question updated ✔");
+            Console.WriteLine("Question updated");
         }
 
         private void DeleteQuestion()
@@ -110,7 +120,7 @@ namespace QuizApp.UI.Menus
                 ?? throw new Exception("Question not found");
 
             _quizRepository.DeleteQuestion(question.Id);
-            Console.WriteLine("Question deleted ✔");
+            Console.WriteLine("Question deleted");
         }
 
         private void ListQuestions()
@@ -123,6 +133,91 @@ namespace QuizApp.UI.Menus
                 Console.WriteLine($"{q.Id}. {q.Title} [{q.QuizCategory}]");
             }
         }
+
+        private void GenerateQuestions()
+        {
+            Console.WriteLine("Choose category for generated questions:");
+            var category = ReadCategory();
+
+            const int QUESTIONS_COUNT = 20;
+
+            for (int i = 1; i <= QUESTIONS_COUNT; i++)
+            {
+                string title = $"Auto Question {category} #{i}";
+
+                if (_quizRepository.IsQuestionExist(title))
+                    continue;
+
+                int answersCount = random.Next(3, 6);
+                var answers = new List<string>();
+
+                for (int a = 0; a < answersCount; a++)
+                    answers.Add($"Answer {a + 1}");
+
+                bool multiple = random.Next(2) == 1;
+
+                Question question;
+
+                if (multiple)
+                {
+                    int correctCount = random.Next(1, answersCount);
+                    var correctIndexes = Enumerable
+                        .Range(0, answersCount)
+                        .OrderBy(_ => random.Next())
+                        .Take(correctCount)
+                        .ToList();
+
+                    question = new MultipleAnswerQuestion(
+                        title,
+                        category,
+                        answers,
+                        correctIndexes
+                    );
+                }
+                else
+                {
+                    int correctIndex = random.Next(answersCount);
+
+                    question = new SingleAnswerQuestion(
+                        title,
+                        category,
+                        answers,
+                        correctIndex
+                    );
+                }
+
+                _quizRepository.CreateQuestion(question);
+            }
+
+            Console.WriteLine("20 questions generated successfully");
+        }
+
+        private void ShowTopResults()
+        {
+            Console.WriteLine("Choose category:");
+            var category = ReadCategory();
+
+            var results = _resultRepository.GetTopByCategory(category, 20);
+
+            if (results.Count == 0)
+            {
+                Console.WriteLine("No results for this category yet.");
+                return;
+            }
+
+            Console.WriteLine($"\n--- TOP 20 ({category}) ---");
+
+            int place = 1;
+            foreach (var r in results)
+            {
+                Console.WriteLine(
+                    $"{place++}. {r.UserLogin} | " +
+                    $"Score: {r.FinalMark} | " +
+                    $"Time: {r.CompletionTime.TotalSeconds}s"
+                );
+            }
+        }
+
 
         private QuizCategory ReadCategory()
         {
